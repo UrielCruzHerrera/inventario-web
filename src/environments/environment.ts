@@ -1,15 +1,15 @@
 export const environment = {
   production: false,
   firebase: {
-    apiKey: "TU_API_KEY",
-    authDomain: "inventario-maestros.firebaseapp.com",
-    projectId: "inventario-maestros",
-    storageBucket: "inventario-maestros.appspot.com",
-    messagingSenderId: "TU_SENDER_ID",
-    appId: "TU_APP_ID"
+    apiKey: "AIzaSyDePxqy_jcX_gTr2K2GGzRyThv8K7zjE0c",
+    authDomain: "inventario-maestros-75417.firebaseapp.com",
+    projectId: "inventario-maestros-75417",
+    storageBucket: "inventario-maestros-75417.appspot.com",
+    messagingSenderId: "652586390492",
+    appId: "1:652586390492:web:1d9a69c72a6f5aec83f519"
   },
   cloudinary: {
-    cloudName: "TU_CLOUD_NAME",
+    cloudName: "hi48nkmz",
     uploadPreset: "inventario_preset"
   }
 };
