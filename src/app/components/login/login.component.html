@@ -1,0 +1,35 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Iniciar Sesión</h2>
+    <p>Accede a tu inventario</p>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input type="email" [(ngModel)]="email" name="email" placeholder="maestro@universidad.edu" required>
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="********" required>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-msg">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn-primary">Entrar</button>
+    </form>
+    
+     <!-- NUEVO: Enlace para olvidar contraseña -->
+    <div class="forgot-password" style="text-align: center; margin-top: 10px;">
+      <a href="javascript:void(0)" (click)="onForgotPassword()" style="color: #6b7280; font-size: 0.85rem; text-decoration: none;">
+        ¿Olvidaste tu contraseña?
+      </a>
+    </div>
+
+    <div class="auth-footer">
+      ¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a>
+    </div>
+  </div>
+</div>

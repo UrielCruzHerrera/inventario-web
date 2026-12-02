@@ -1,0 +1,163 @@
+<div class="dashboard-container">
+  <header class="top-bar">
+    <h1>Mi Inventario</h1>
+    <button class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+  </header>
+
+  <main>
+    <div class="actions" *ngIf="!isAddingItem">
+      <button class="btn-primary" (click)="isAddingItem = true">+ Agregar Nuevo Bien</button>
+    </div>
+
+    <!-- Formulario -->
+    <div class="form-card" *ngIf="isAddingItem">
+      <h2>{{ editingItemId ? 'Editar Bien' : 'Registrar Nuevo Bien' }}</h2>
+      
+            <!-- Sección 1: Datos del Resguardo -->
+      <h3 class="form-section-title">Datos del Resguardo</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Núm. de Activo *</label>
+          <input type="text" [(ngModel)]="newItem.numActivo" placeholder="Ej. 314791">
+        </div>
+        <div class="form-group">
+          <label>Núm. de Resguardo *</label>
+          <input type="text" [(ngModel)]="newItem.numResguardo" placeholder="Ej. 118679">
+        </div>
+        <div class="form-group">
+          <label>Tipo de Personal</label>
+          <input type="text" [(ngModel)]="newItem.tipoPersonal" placeholder="Ej. Titular">
+        </div>
+      </div>
+
+      <!-- Sección 2: Características del Bien -->
+      <h3 class="form-section-title">Características del Bien</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Descripción del Bien *</label>
+          <input type="text" [(ngModel)]="newItem.descripcionBien" placeholder="Ej. COMPUTADORA DE ESCRITORIO PC2">
+        </div>
+        <div class="form-group">
+          <label>Marca *</label>
+          <input type="text" [(ngModel)]="newItem.marca" placeholder="Ej. HP">
+        </div>
+        <div class="form-group">
+          <label>Modelo *</label>
+          <input type="text" [(ngModel)]="newItem.modelo" placeholder="Ej. PRO 6305">
+        </div>
+        <div class="form-group">
+          <label>Serie *</label>
+          <input type="text" [(ngModel)]="newItem.serie" placeholder="Ej. MXL4192KS">
+        </div>
+        <div class="form-group">
+          <label>Tipo Activo</label>
+          <input type="text" [(ngModel)]="newItem.tipoActivo" placeholder="Ej. Es inventariable">
+        </div>
+      </div>
+
+      <!-- Sección 3: Ubicación y Estado -->
+      <h3 class="form-section-title">Ubicación y Estado</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Clave de Área Física</label>
+          <input type="text" [(ngModel)]="newItem.claveAreaFisica" placeholder="Ej. 6126">
+        </div>
+        <div class="form-group">
+          <label>Nombre de Área Física</label>
+          <input type="text" [(ngModel)]="newItem.nombreAreaFisica" placeholder="Ej. CENTRO DE COMPUTO">
+        </div>
+        <div class="form-group">
+          <label>Estado Físico</label>
+          <select [(ngModel)]="newItem.estadoFisico">
+            <option value="Localizado">Localizado</option>
+            <option value="No Localizado">No Localizado</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estado del Sistema</label>
+          <select [(ngModel)]="newItem.status">
+            <option value="active">Activo</option>
+            <option value="maintenance">En mantenimiento</option>
+            <option value="disposed">Dado de baja</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sección 4: Código y Fotos -->
+      <h3 class="form-section-title">Código y Fotos</h3>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Código de Barras * (Escanea o escribe)</label>
+          <input type="text" [(ngModel)]="newItem.barcode" placeholder="Ej. INV-2026-001">
+        </div>
+        <div class="form-group full-width">
+          <label>Fotos ({{ editingItemId ? 'Deja vacío para mantener las actuales' : 'Obligatorio' }})</label>
+          <input type="file" multiple accept="image/*" (change)="onFileSelected($event)">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-secondary" (click)="cancelForm()" [disabled]="isSaving">Cancelar</button>
+        <button class="btn-primary" (click)="saveItem()" [disabled]="isSaving">
+          {{ isSaving ? 'Procesando...' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-container" *ngIf="items.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Foto</th>
+            <th>Bien</th>
+            <th>Código</th>
+            <th>Ubicación</th>
+            <th>Registro</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+                  <tr *ngFor="let item of items">
+            <td>
+              <img [src]="item.photos[0]" alt="Foto" class="thumbnail" *ngIf="item.photos && item.photos.length > 0" (click)="viewGallery(item)">            </td>
+            <td>
+              <strong>{{ item.descripcionBien }}</strong><br>
+              <small>{{ item.marca }} - {{ item.modelo }}</small>
+            </td>
+            <td>
+              <strong>Activo:</strong> {{ item.numActivo }}<br>
+              <strong>Resg:</strong> {{ item.numResguardo }}
+            </td>
+            <td>{{ item.nombreAreaFisica }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="item.status">
+                {{ item.estadoFisico }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-edit" (click)="startEdit(item)">Editar</button>
+              <button class="btn-delete" (click)="deleteItem(item.id!)">Eliminar</button>
+            </td>
+          </tr>
+      </table>
+    </div>
+
+    <p *ngIf="items.length === 0 && !isAddingItem" class="empty-msg">
+      No tienes bienes registrados. ¡Agrega el primero!
+    </p>
+  </main>
+
+  <!-- Modal de Galería de Fotos -->
+  <div class="modal-overlay" *ngIf="itemToView" (click)="closeGallery()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Galería: {{ itemToView.descripcionBien }}</h2>
+      <p><strong>Código:</strong> {{ itemToView.barcode }}</p>
+      <div class="gallery-grid">
+        <img *ngFor="let photo of itemToView.photos" [src]="photo" alt="Foto del bien">
+      </div>
+      <button class="btn-secondary" (click)="closeGallery()" style="margin-top: 1rem;">Cerrar</button>
+    </div>
+  </div>
+</div>
